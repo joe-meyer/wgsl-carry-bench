@@ -1,0 +1,47 @@
+#version 450
+// Per-thread N-limb (32-bit limbs) schoolbook multiply, repeated params.y times; each repetition
+// feeds both halves of the product back into `a`, so every limb product is needed.
+//   -DN=<limbs>        number of 32-bit limbs
+//   -DMULEXT           build each step from umulExtended + uaddCarry (OpUMulExtended, OpIAddCarry)
+//                      instead of 64-bit integer arithmetic (OpUConvert + OpIMul on uint64_t)
+#extension GL_EXT_shader_explicit_arithmetic_types_int64 : require
+layout(local_size_x = 64) in;
+layout(set = 0, binding = 0) uniform Params { uvec4 params; };
+layout(set = 0, binding = 1) readonly buffer Inp { uint inp[]; };
+layout(set = 0, binding = 2) buffer Outp { uint outp[]; };
+
+void mac(uint x, uint y, inout uint t, inout uint c) {
+#ifdef MULEXT
+    uint hi, lo, c1, c2;
+    umulExtended(x, y, hi, lo);
+    lo = uaddCarry(lo, t, c1);
+    lo = uaddCarry(lo, c, c2);
+    t = lo;
+    c = hi + c1 + c2;
+#else
+    uint64_t p = uint64_t(x) * uint64_t(y) + uint64_t(t) + uint64_t(c);
+    t = uint(p);
+    c = uint(p >> 32);
+#endif
+}
+
+void main() {
+    uint tid = gl_GlobalInvocationID.x;
+    if (tid >= params.x) return;
+    uint base = tid * uint(2 * N);
+    uint a[N];
+    uint b[N];
+    uint t[2 * N];
+    for (int i = 0; i < N; i++) { a[i] = inp[base + i]; b[i] = inp[base + N + i]; }
+    for (int k = 0; k < 2 * N; k++) t[k] = 0u;
+    for (uint rep = 0u; rep < params.y; rep++) {
+        for (int k = 0; k < 2 * N; k++) t[k] = 0u;
+        for (int i = 0; i < N; i++) {
+            uint c = 0u;
+            for (int j = 0; j < N; j++) mac(a[i], b[j], t[i + j], c);
+            t[i + N] = c;
+        }
+        for (int i = 0; i < N; i++) a[i] ^= t[i] ^ t[i + N];
+    }
+    for (int k = 0; k < 2 * N; k++) outp[tid * uint(2 * N) + k] = t[k];
+}

@@ -98,6 +98,15 @@ rows match the figures from an earlier, WGSL-only version of this benchmark to w
   cause was not investigated.
 - Intel and Apple GPUs were not tested.
 
+## NVIDIA: `OpIAddCarry` / `OpUMulExtended` reproducer
+
+[`nvidia-carry-repro/`](nvidia-carry-repro/) is a standalone plain-Vulkan reproducer for the slow
+`spirv carry+mulext` rows above. On an RTX 4070 Laptop (drivers 580.178.04 and 615.71.09), a multiply
+built from `OpUMulExtended` + `OpIAddCarry` runs at about half the speed of the same multiply written
+with 64-bit integers. The driver's compiled code shows the carries done with compares and conditional
+moves instead of the carry flag, and an extra high multiply per step. The folder has the GLSL kernel, a
+C++ runner, the machine code, and the scripts used to read it from the driver's shader cache.
+
 ## Layout
 
 - `src/main.rs`: device and adapter selection, inputs, exact check, timing, table.

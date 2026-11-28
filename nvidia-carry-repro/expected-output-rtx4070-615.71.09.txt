@@ -1,0 +1,9 @@
+NVIDIA GeForce RTX 4070 Laptop GPU, driver NVIDIA 615.71.09, 65536 threads, workgroup 64, N=8 (256-bit)
+mul_n8_u64.spv                              1529.04 G mac/s  (check OK, 65536 reps in 182 ms)
+mul_n8_mulext.spv                            792.73 G mac/s  (check OK, 65536 reps in 349 ms)
+NVIDIA GeForce RTX 4070 Laptop GPU, driver NVIDIA 615.71.09, 65536 threads, workgroup 64, N=16 (512-bit)
+mul_n16_u64.spv                             1546.81 G mac/s  (check OK, 32768 reps in 360 ms)
+mul_n16_mulext.spv                           764.97 G mac/s  (check OK, 16384 reps in 364 ms)
+         %20 = OpUMulExtended %ResType %15 %16
+         %26 = OpIAddCarry %ResType %23 %24
+         %32 = OpIAddCarry %ResType %29 %30
