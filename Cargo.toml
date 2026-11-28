@@ -1,0 +1,19 @@
+[package]
+name = "wgsl-carry-bench"
+version = "0.1.0"
+edition = "2024"
+description = "Benchmark: big-integer multiply with and without native add-with-carry / extended multiply, from WGSL and from SPIR-V"
+publish = false
+license = "MIT"
+
+[dependencies]
+# Same wgpu trunk commit as bigmont-wgpu; SPIR-V passthrough needs wgpu::Features::PASSTHROUGH_SHADERS.
+wgpu = { git = "https://github.com/gfx-rs/wgpu", rev = "60cef2be828e03ba54e2e1598001b4625c0c2163" }
+bytemuck = "1"
+num-bigint = "0.5"
+num-traits = "0.2"
+pollster = "1"
+rspirv = "0.12"
+
+[profile.release]
+debug = false
