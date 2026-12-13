@@ -107,6 +107,8 @@ with 64-bit integers. The driver's compiled code shows the carries done with com
 moves instead of the carry flag, and an extra high multiply per step. The folder has the GLSL kernel, a
 C++ runner, the machine code, and the scripts used to read it from the driver's shader cache.
 
+**Reported to NVIDIA:** [forum thread](https://forums.developer.nvidia.com/t/vulkan-compute-opiaddcarry-opumulextended-compile-to-2x-the-instructions-of-equivalent-64-bit-integer-code-rtx-4070-laptop-615-71-09/390456) (2026-11-28) and [bug 7179353](https://developer.nvidia.com/bugs/7179353), which NVIDIA is reviewing as of 2026-12-13. The bug page needs an NVIDIA developer sign-in.
+
 ## Layout
 
 - `src/main.rs`: device and adapter selection, inputs, exact check, timing, table.

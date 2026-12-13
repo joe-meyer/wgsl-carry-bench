@@ -1,5 +1,7 @@
 # OpIAddCarry / OpUMulExtended reproducer (NVIDIA Vulkan)
 
+Reported to NVIDIA: [forum thread](https://forums.developer.nvidia.com/t/vulkan-compute-opiaddcarry-opumulextended-compile-to-2x-the-instructions-of-equivalent-64-bit-integer-code-rtx-4070-laptop-615-71-09/390456) (2026-11-28) and [bug 7179353](https://developer.nvidia.com/bugs/7179353), under review as of 2026-12-13 (the bug page needs an NVIDIA developer sign-in).
+
 A per-thread multi-limb multiply in GLSL (`mul.comp`), compiled two ways with glslang:
 
 - `*_u64.spv`: each step is `uint64_t(x) * uint64_t(y) + t + c` (SPIR-V `OpUConvert` + 64-bit `OpIMul`/`OpIAdd`).
