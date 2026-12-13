@@ -116,3 +116,7 @@ C++ runner, the machine code, and the scripts used to read it from the driver's 
 
 `Cargo.lock` is copied from a project that builds against wgpu trunk commit `60cef2b`, which is what
 `Cargo.toml` pins: a fresh resolve picks a `lock_api` that this wgpu revision does not compile against.
+
+## License
+
+[CC0 1.0](LICENSE): public domain, to the extent the law allows. Use any of it for anything, without asking or crediting.
